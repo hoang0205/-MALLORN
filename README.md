@@ -1,10 +1,8 @@
-# 🌌 MALLORN: Astrophysics-Informed TDE Classifier
+#  MALLORN: Astrophysics-Informed TDE Classifier
 
 > **MALLORN Classifier Challenge** - Giải pháp phân loại sự kiện TDE (Tidal Disruption Events) sử dụng Ensemble Learning kết hợp với các đặc trưng Vật lý Thiên văn chuyên sâu.
 
-![Status](https://img.shields.io/badge/Status-Completed-success) ![Python](https://img.shields.io/badge/Python-3.10+-blue) ![Type](https://img.shields.io/badge/Type-Physics_Informed_ML-purple) ![Device](https://img.shields.io/badge/Device-CPU%20%26%20GPU-orange)
-
-## 📑 Mục lục
+## Mục lục
 1. [Giới thiệu](#-giới-thiệu)
 2. [Điểm nổi bật (Key Innovations)](#-điểm-nổi-bật-key-innovations)
 3. [Phương pháp Kỹ thuật](#-phương-pháp-kỹ-thuật)
@@ -14,7 +12,7 @@
 
 ---
 
-## 🚀 Giới thiệu
+## Giới thiệu
 
 **Tidal Disruption Events (TDEs)** là hiện tượng thiên văn hiếm gặp khi một ngôi sao bị lực thủy triều của hố đen siêu khối lượng xé toạc. Thách thức của bài toán MALLORN là tự động phát hiện TDE từ dữ liệu quang trắc (lightcurves) với các đặc điểm khó:
 * **Dữ liệu cực kỳ mất cân bằng:** TDE chỉ chiếm ~4.8% tập dữ liệu.
@@ -25,18 +23,18 @@
 
 ---
 
-## ✨ Điểm nổi bật (Key Innovations)
+## Điểm nổi bật (Key Innovations)
 
 Phiên bản nâng cấp (`improved-model-bonus-features`) mang đến những cải tiến mang tính chiến lược:
 
-* **🔭 Đặc trưng Vật lý Nâng cao:** Thay vì chỉ sử dụng độ sáng quan sát (Flux), chúng tôi kết hợp với **Redshift ($z$)** để tính toán **Độ sáng tuyệt đối ($M_{abs}$)**. Điều này giúp mô hình phân biệt được năng lượng thực sự của một vụ nổ lớn ở xa so với một biến quang nhỏ ở gần.
-* **🌡️ Động học Màu sắc (Cooling Rate):** TDE có đặc trưng "nguội đi" theo thời gian. Chúng tôi tính toán **độ dốc thay đổi màu ($g-r$)** trong khoảng thời gian 20 ngày sau đỉnh sáng để bắt lấy đặc điểm nhiệt động lực học này.
-* **⚡ Tối ưu hóa GPU:** Mã nguồn hỗ trợ `torch` và cấu hình XGBoost/CatBoost chạy trên GPU, tăng tốc độ huấn luyện đáng kể.
-* **⚖️ Xử lý Mất cân bằng thông minh:** Thay vì sinh dữ liệu giả (SMOTE), chúng tôi sử dụng **Cost-Sensitive Learning** (Học nhạy cảm chi phí) và **Ngưỡng động (Dynamic Thresholding)**.
+* ** Đặc trưng Vật lý Nâng cao:** Thay vì chỉ sử dụng độ sáng quan sát (Flux), chúng tôi kết hợp với **Redshift ($z$)** để tính toán **Độ sáng tuyệt đối ($M_{abs}$)**. Điều này giúp mô hình phân biệt được năng lượng thực sự của một vụ nổ lớn ở xa so với một biến quang nhỏ ở gần.
+* ** Động học Màu sắc (Cooling Rate):** TDE có đặc trưng "nguội đi" theo thời gian. Chúng tôi tính toán **độ dốc thay đổi màu ($g-r$)** trong khoảng thời gian 20 ngày sau đỉnh sáng để bắt lấy đặc điểm nhiệt động lực học này.
+* ** Tối ưu hóa GPU:** Mã nguồn hỗ trợ `torch` và cấu hình XGBoost/CatBoost chạy trên GPU, tăng tốc độ huấn luyện đáng kể.
+* ** Xử lý Mất cân bằng thông minh:** Thay vì sinh dữ liệu giả (SMOTE), chúng tôi sử dụng **Cost-Sensitive Learning** (Học nhạy cảm chi phí) và **Ngưỡng động (Dynamic Thresholding)**.
 
 ---
 
-## 🛠 Phương pháp Kỹ thuật
+## Phương pháp Kỹ thuật
 
 ### 1. Feature Engineering (Trích xuất đặc trưng song song)
 Quy trình xử lý dữ liệu tích hợp kiến thức miền (Domain Knowledge):
@@ -59,23 +57,22 @@ Sử dụng **Soft Voting Classifier** kết hợp 3 mô hình SOTA được t�
 
 ---
 
-## 📊 Hiệu suất Mô hình
+## Hiệu suất Mô hình
 
 Mô hình được đánh giá nghiêm ngặt qua chiến lược **Stratified 5-Fold Cross-Validation**:
 
-* **F1-Score (Validation):** Đạt mức **~0.6595**, cải thiện rõ rệt so với Baseline nhờ các đặc trưng vật lý mới.
+* **F1-Score (Validation):** Đạt mức **~0.6595**.
 * **Dynamic Thresholding:**
     * Ngưỡng mặc định 0.5 bỏ sót hầu hết TDE.
     * Ngưỡng tối ưu **0.1195** (dựa trên phân vị xác suất) giúp bắt được **382** sự kiện TDE trên tập Test (tương ứng **5.35%**), khớp với tỷ lệ thực tế tự nhiên.
 
 ---
 
-## 📂 Cấu trúc Repository
+## Cấu trúc Repository
 
 Mã nguồn được tổ chức khoa học:
 
-* **`improved-model-bonus-features.ipynb`**: 🌟 **(Recommended)** Phiên bản cao cấp nhất. Chứa toàn bộ quy trình xử lý đặc trưng vật lý, tính toán độ sáng tuyệt đối, độ dốc màu và tối ưu hóa GPU.
+* **`improved-model-bonus-features.ipynb`**: **(Recommended)** Phiên bản tốt nhất. 
      * File dự đoán cuối cùng: `submission_final_physics.csv`.
-* **`improved_model.ipynb`**: Phiên bản ổn định (Stable release), tập trung vào các đặc trưng hình học Bazin và tối ưu tham số cơ bản.
 
 ---
